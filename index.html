@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gappy - ホテル向けスキマ時間コンシェルジュ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gappy-green: #00C896;
+            --dark-text: #333333;
+            --light-gray: #F5F5F5;
+            --border-gray: #E0E0E0;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+            color: var(--dark-text);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header/Navigation */
+        header {
+            background: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--gappy-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f8fffd 0%, #ffffff 100%);
+            padding: 100px 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.3;
+            margin-bottom: 24px;
+            color: var(--dark-text);
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gappy-green);
+            color: var(--white);
+            padding: 18px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            display: inline-block;
+            transition: all 0.3s;
+            border: 2px solid var(--gappy-green);
+        }
+
+        .btn-primary:hover {
+            background: #00b086;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 200, 150, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--gappy-green);
+            padding: 18px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            display: inline-block;
+            transition: all 0.3s;
+            border: 2px solid var(--gappy-green);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-gray);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-visual {
+            width: 100%;
+            height: 400px;
+            background: var(--light-gray);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 18px;
+            text-align: center;
+            padding: 40px;
+            border: 2px dashed var(--border-gray);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-bg {
+            background: var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .section-lead {
+            font-size: 18px;
+            text-align: center;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Problems Section */
+        .problems-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .problem-item {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .problem-item h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--dark-text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .problem-icon {
+            font-size: 24px;
+        }
+
+        .problem-item p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Solution Section */
+        .solution-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 32px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gappy-green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0 auto 24px;
+        }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .step p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Use Cases Section */
+        .use-cases {
+            display: grid;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .use-case {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--gappy-green);
+        }
+
+        .use-case h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--gappy-green);
+        }
+
+        .dialogue {
+            background: var(--light-gray);
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .outcome {
+            color: #666;
+            padding-left: 20px;
+            border-left: 3px solid var(--gappy-green);
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .benefit {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .benefit-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+        }
+
+        .benefit h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        .benefit h4 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: var(--gappy-green);
+        }
+
+        .benefit ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .benefit ul li {
+            padding: 8px 0;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .benefit ul li::before {
+            content: "✓ ";
+            color: var(--gappy-green);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* Pricing Section */
+        .pricing-content {
+            max-width: 800px;
+            margin: 60px auto 0;
+            background: var(--white);
+            padding: 48px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .pricing-tiers {
+            display: grid;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .pricing-tier {
+            padding: 24px;
+            background: var(--light-gray);
+            border-radius: 8px;
+        }
+
+        .pricing-tier h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--gappy-green);
+        }
+
+        .pricing-tier p {
+            color: #666;
+        }
+
+        .pricing-note {
+            margin-top: 32px;
+            padding: 24px;
+            background: #fffbf0;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .pricing-note p {
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        /* FAQ Section */
+        .faq-list {
+            max-width: 900px;
+            margin: 60px auto 0;
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 24px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: var(--light-gray);
+        }
+
+        .faq-toggle {
+            font-size: 24px;
+            color: var(--gappy-green);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .faq-answer-content {
+            padding: 0 24px 24px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, var(--gappy-green) 0%, #00b086 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .final-cta h2 {
+            font-size: 40px;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
+
+        .final-cta p {
+            font-size: 20px;
+            margin-bottom: 48px;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .final-cta .btn-primary {
+            background: var(--white);
+            color: var(--gappy-green);
+            border-color: var(--white);
+        }
+
+        .final-cta .btn-primary:hover {
+            background: var(--light-gray);
+        }
+
+        .final-cta .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .final-cta .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .final-cta .cta-buttons {
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .final-cta .cta-sub {
+            margin-top: 24px;
+        }
+
+        .final-cta .cta-sub a {
+            color: var(--white);
+            text-decoration: underline;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .solution-steps,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .problems-list {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .final-cta h2 {
+                font-size: 32px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-text h1 {
+                font-size: 28px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 14px 24px;
+                font-size: 16px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .section-lead {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Gappy</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>フロントの「どこ行けばいい？」対応を、<br>Gappyにオフロード。</h1>
+                    <p>チェックイン前後のスキマ時間に、近隣体験を多言語で案内。<br>フロント業務を減らして、レビュー向上とアップセル収益を両立する。</p>
+                    <div class="cta-buttons">
+                        <a href="#contact" class="btn-primary">資料をダウンロードする</a>
+                        <a href="#contact" class="btn-secondary">オンラインで説明を聞く</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-visual">
+                        ホテルフロントデスク前で<br>スマホを見るゲスト +<br>QRコード設置イメージ
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="section-bg">
+        <div class="container">
+            <h2 class="section-title">インバウンドが増えるほど、<br>フロント業務は「観光案内センター化」していませんか？</h2>
+            <p class="section-lead">チェックイン対応だけでも忙しいのに、<br>「この辺で何ができますか？」「雨だけどどこか行けますか？」<br>と聞かれるたび、スタッフの時間が取られていく。</p>
+            <div class="problems-list">
+                <div class="problem-item">
+                    <h3><span class="problem-icon">⏱️</span>インバウンドゲストからの質問対応に時間がかかる</h3>
+                    <p>英語や中国語での説明に不慣れなスタッフも多く、一件あたり5〜10分かかることも。</p>
+                </div>
+                <div class="problem-item">
+                    <h3><span class="problem-icon">💬</span>スタッフによっておすすめがバラバラ</h3>
+                    <p>「Aさんは居酒屋を勧めたのに、Bさんは美術館を勧めた」など、ブランド体験が統一されない。</p>
+                </div>
+                <div class="problem-item">
+                    <h3><span class="problem-icon">🗺️</span>紙のマップや周辺ガイドが更新されていない</h3>
+                    <p>新しくできたカフェや閉店した店が載ったまま、ゲストに古い情報を渡してしまう。</p>
+                </div>
+                <div class="problem-item">
+                    <h3><span class="problem-icon">⭐</span>レビューで「周辺で何をすればいいか分からなかった」という声</h3>
+                    <p>立地は良いのに、情報不足で評価を下げてしまうケースも。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">「スキマ時間コンシェルジュ」を、<br>フロントのすぐそばに。</h2>
+            <p class="section-lead">GappyはQRコード一つで、ゲスト自身のスマホが多言語パーソナルガイドに変わります。<br>フロントで立ち話をするのではなく、ロビーや客室で、空き時間に合わせた体験をゲストが自分で探せる仕組みです。</p>
+            <div class="solution-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>フロント・エレベーター前・客室にQR設置</h3>
+                    <p>専用QRコードを印刷して貼るだけ。初期設定は10分で完了。</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>ゲストがスマホでスキャン</h3>
+                    <p>「今から30分」「雨でも楽しめる」など、自分の状況に合わせて検索。</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>近隣の体験・スポットを多言語表示</h3>
+                    <p>英語・日本語（将来的に中国語・韓国語も）で、リアルタイム情報を案内。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="section-bg">
+        <div class="container">
+            <h2 class="section-title">こんなシーンで、Gappyが活躍します</h2>
+            <div class="use-cases">
+                <div class="use-case">
+                    <h3>シーン1：チェックイン前の待ち時間</h3>
+                    <div class="dialogue">
+                        <strong>ゲスト：</strong>「チェックインまで1時間あるんですけど、荷物を預けてどこか行けますか？」<br>
+                        <strong>スタッフ：</strong>「フロント横のQRコードからGappyをどうぞ。今から1時間でできる体験がすぐ見つかりますよ」
+                    </div>
+                    <p class="outcome">→ ゲストは自分で近くのカフェやミニツアーを発見、満足度アップ。</p>
+                </div>
+                <div class="use-case">
+                    <h3>シーン2：雨の日・台風接近時</h3>
+                    <div class="dialogue">
+                        <strong>ゲスト：</strong>「雨だけど、外出できる場所ありますか？」<br>
+                        <strong>スタッフ：</strong>「Gappyで"雨OK"フィルターをかければ、屋内スポットだけ表示されます」
+                    </div>
+                    <p class="outcome">→ 同じ質問を何度も受けなくて済み、フロントの負荷が減る。</p>
+                </div>
+                <div class="use-case">
+                    <h3>シーン3：チェックアウト後のトランジット時間</h3>
+                    <div class="dialogue">
+                        <strong>ゲスト：</strong>「フライトまで3時間あるので、荷物を預けて観光したい」<br>
+                        <strong>スタッフ：</strong>「客室のQRから"3時間コース"を見てみてください。空港アクセスも表示されます」
+                    </div>
+                    <p class="outcome">→ 最後まで良い体験を提供し、レビューで高評価につながる。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Gappy導入で得られる、3つの価値</h2>
+            <div class="benefits-grid">
+                <div class="benefit">
+                    <div class="benefit-icon">⏰</div>
+                    <h4>フロント業務の負荷軽減</h4>
+                    <h3>「"観光案内"の時間を、本来の接客に戻す」</h3>
+                    <ul>
+                        <li>1日あたり平均10〜20件の「おすすめスポット質問」をGappyが代行</li>
+                        <li>多言語対応も自動化、英語が苦手なスタッフでも安心</li>
+                        <li>スタッフは笑顔で「QRをどうぞ」と案内するだけ</li>
+                        <li>繁忙期の業務ピークを平準化</li>
+                    </ul>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">⭐</div>
+                    <h4>ゲスト満足度・レビュー向上</h4>
+                    <h3>「"何もすることがなかった"を、"充実した滞在"に変える」</h3>
+                    <ul>
+                        <li>スキマ時間を有効活用でき、ゲストの体験価値が上がる</li>
+                        <li>多言語対応で、インバウンドゲストの安心感が増す</li>
+                        <li>「ホテルが親切だった」「情報が充実していた」とレビューで高評価</li>
+                        <li>リピーター獲得や口コミ拡散にも貢献</li>
+                    </ul>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">💰</div>
+                    <h4>アップセル・周辺事業者連携による追加収益</h4>
+                    <h3>「紹介コミッションで、新たな収益源を創出」</h3>
+                    <ul>
+                        <li>提携する近隣の体験事業者・飲食店から紹介フィーを受け取れる</li>
+                        <li>ホテル内設備（スパ・レストラン）の予約導線としても活用可能</li>
+                        <li>ゲストは無料で使え、ホテルは売上を伸ばせるWin-Win構造</li>
+                        <li>エリア全体の魅力向上にも貢献し、地域との関係強化</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section-bg">
+        <div class="container">
+            <h2 class="section-title">まずは小さく始めて、効果を実感してください</h2>
+            <div class="pricing-content">
+                <p class="section-lead">Gappyは、大規模な初期投資や長期契約は不要。<br>まずは1〜2ヶ月のPoC（概念実証）トライアルから、<br>フロントの変化とゲストの反応を確かめていただけます。</p>
+                <div class="pricing-tiers">
+                    <div class="pricing-tier">
+                        <h3>小規模ホテル・ゲストハウス（〜50室）</h3>
+                        <p>月額◯万円台〜 / QR設置枚数・機能に応じた柔軟プラン</p>
+                    </div>
+                    <div class="pricing-tier">
+                        <h3>中〜大規模ホテル（50室以上）</h3>
+                        <p>ボリュームディスカウント＋カスタマイズ対応可能</p>
+                    </div>
+                    <div class="pricing-tier">
+                        <h3>PoC特別価格</h3>
+                        <p>初回導入時は通常価格の◯%オフ、導入サポート込み</p>
+                    </div>
+                </div>
+                <div class="pricing-note">
+                    <p>※ 詳細はお問い合わせ時に、施設規模・ご希望機能をヒアリングの上、最適プランをご提案します。</p>
+                    <p>※ 契約期間の縛りなし。効果を実感してから本格導入を検討いただけます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">よくあるご質問</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>スタッフ側での運用負担はどのくらい増えますか？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            QRコードを設置するだけで、日々の運用はほぼゼロです。体験情報の更新はGappy側で行うため、スタッフが手作業でメンテナンスする必要はありません。
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Wi-Fiが弱いホテルでも使えますか？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            ゲストが自分のモバイル通信を使うため、館内Wi-Fi環境に依存しません。もちろん、Wi-Fiがあればさらに快適です。
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>どのエリアでも導入できますか？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            現在は東京都内を中心に展開中ですが、順次エリア拡大予定です。ご希望エリアがあればお気軽にご相談ください。
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>ゲストから料金を取る必要はありますか？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            いいえ、ゲストは無料で利用できます。ホテル側が月額利用料をお支払いいただく形です。
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>多言語対応はどの言語まで可能ですか？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            現在は日本語・英語に対応。今後、中国語（簡体字・繁体字）・韓国語も順次追加予定です。
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>導入までにどのくらい時間がかかりますか？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            最短1週間。オンライン打ち合わせ → QRコード発行 → 設置 → スタッフ向け簡易説明会、の流れです。
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>既存のホテル管理システム（PMS）と連携できますか？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            将来的な連携を視野に開発中ですが、現時点では独立して運用可能です。PMSとの統合をご希望の場合は個別にご相談ください。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta" id="contact">
+        <div class="container">
+            <h2>フロントの「どこ行けばいい？」を、<br>Gappyが24時間365日サポートします。</h2>
+            <p>インバウンド需要が戻る今こそ、<br>フロント業務の効率化とゲスト体験の向上を同時に実現するチャンスです。<br><br>まずは資料をダウンロードして、<br>Gappyがあなたのホテルにどんな変化をもたらすか、ご確認ください。</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary">資料をダウンロードする</a>
+                <a href="#" class="btn-secondary">オンラインで詳しく聞いてみる</a>
+            </div>
+            <div class="cta-sub">
+                <a href="#">まずはPoC相談をする</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Gappy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for FAQ Accordion -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+
+                    // Close all items
+                    faqItems.forEach(i => i.classList.remove('active'));
+
+                    // Open clicked item if it wasn't active
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
