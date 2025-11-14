@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Text us your free time, we'll plan it for you. WhatsApp concierge for your free hours in Tokyo. No app download required.">
+    <title>Gappy - Your Tokyo Chat Concierge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #10B981;
+            --accent: #F59E0B;
+            --bg: #F9FAFB;
+            --text: #1F2937;
+            --text-light: #6B7280;
+            --white: #FFFFFF;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 48px 16px;
+            background: linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 100%);
+            position: relative;
+        }
+
+        .hero-icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 32px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .subheadline {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            min-height: 52px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+        }
+
+        .btn-whatsapp:hover {
+            background: #1FB855;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-line {
+            background: #00B900;
+            color: var(--white);
+        }
+
+        .btn-line:hover {
+            background: #009A00;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .microcopy {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 32px;
+            font-size: 32px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 64px 16px;
+        }
+
+        section:nth-child(even) {
+            background: var(--white);
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 24px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        /* How It Works */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .step {
+            display: flex;
+            gap: 16px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .step:nth-child(1) { animation-delay: 0.1s; }
+        .step:nth-child(2) { animation-delay: 0.2s; }
+        .step:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .step-content h3 {
+            margin-bottom: 8px;
+        }
+
+        .step-content p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Chat Conversations */
+        .conversations {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+        }
+
+        .conversation {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 16px;
+            max-width: 85%;
+            line-height: 1.5;
+        }
+
+        .message-user {
+            background: #DCF8C6;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-gappy {
+            background: #E5E7EB;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-label {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        /* Benefits List */
+        .benefits {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .benefits ul {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .benefits li {
+            padding: 16px;
+            margin-bottom: 12px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+            padding-left: 48px;
+        }
+
+        .benefits li::before {
+            content: "✓";
+            position: absolute;
+            left: 16px;
+            top: 16px;
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .benefits p {
+            color: var(--text-light);
+            margin-top: 16px;
+            line-height: 1.8;
+        }
+
+        /* Use Cases */
+        .use-cases {
+            max-width: 800px;
+            margin: 32px auto 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .use-case {
+            padding: 16px;
+            background: var(--white);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .use-case-icon {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+
+        /* Privacy */
+        .privacy-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .privacy-content h3 {
+            color: var(--primary);
+            margin-top: 24px;
+        }
+
+        .privacy-content p {
+            color: var(--text-light);
+            margin-top: 8px;
+            line-height: 1.8;
+        }
+
+        .trust-signal {
+            background: #ECFDF5;
+            border-left: 4px solid var(--primary);
+            padding: 16px;
+            margin-top: 24px;
+            border-radius: 4px;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        /* FAQ */
+        .faq {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 24px;
+            padding: 24px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .faq-answer {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            padding: 64px 16px;
+            background: linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 100%);
+        }
+
+        .final-cta h2 {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .final-cta p {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.8;
+        }
+
+        /* Sticky Bottom Bar */
+        .sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: 12px 16px;
+            box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sticky-bar.visible {
+            transform: translateY(0);
+        }
+
+        .sticky-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .sticky-bar .btn {
+            flex: 1;
+            padding: 12px 16px;
+            font-size: 16px;
+            min-height: 48px;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 48px;
+            }
+
+            .subheadline {
+                font-size: 20px;
+            }
+
+            .cta-group {
+                flex-direction: row;
+                max-width: 600px;
+            }
+
+            .use-cases {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            section {
+                padding: 96px 24px;
+            }
+
+            .sticky-bar {
+                padding: 16px 24px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .use-cases {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-16 {
+            margin-top: 16px;
+        }
+
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-icon">💬</div>
+        <h1>Text us your free time,<br>we'll plan it for you</h1>
+        <p class="subheadline">
+            Got 30 minutes? An hour? We'll send you quick, nearby things to do based on where you are right now in Tokyo.<br>
+            <strong>No searching. No apps. Just text.</strong>
+        </p>
+
+        <div class="cta-group">
+            <a href="https://wa.me/YOUR_WHATSAPP_NUMBER" class="btn btn-whatsapp" target="_blank">
+                💬 Chat on WhatsApp
+            </a>
+            <a href="https://line.me/R/ti/p/YOUR_LINE_ID" class="btn btn-line" target="_blank">
+                💬 Chat on LINE
+            </a>
+        </div>
+
+        <p class="microcopy">Free • No app download • Stop anytime</p>
+
+        <div class="scroll-hint" onclick="document.getElementById('how-it-works').scrollIntoView()">↓</div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+        <div class="container">
+            <h2>How it works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Tell us where you are and how much time you have</h3>
+                        <p>Just message us your location (or nearest station) and say how long you're free. Example: "I'm near Shibuya, free for 45 minutes."</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>We send 2–3 options you can do right now</h3>
+                        <p>Within a minute, you'll get tailored suggestions—cafés, galleries, shops, walks—all nearby and doable in your timeframe.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Pick one, go, and enjoy</h3>
+                        <p>Choose what sounds good and head there. No booking required through us. You're in control.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Conversations -->
+    <section id="conversations">
+        <div class="container">
+            <h2>See how it works</h2>
+            <div class="conversations">
+                <div class="conversation">
+                    <div class="message message-user">
+                        <div class="message-label">You</div>
+                        I'm near Shibuya Station with 45 minutes free before dinner.
+                    </div>
+                    <div class="message message-gappy">
+                        <div class="message-label">Gappy</div>
+                        Perfect! Here are 3 things you can do now:<br><br>
+                        <strong>1. Miyashita Park rooftop</strong> – 5 min walk, great sunset views, cafés open until 8pm<br><br>
+                        <strong>2. Tower Records</strong> – Right at the station, browse music & books, basement has vintage vinyl<br><br>
+                        <strong>3. Nonbei Yokocho</strong> – Tiny bar alley, 3 min walk, atmospheric for a quick drink<br><br>
+                        Which sounds good?
+                    </div>
+                </div>
+
+                <div class="conversation">
+                    <div class="message message-user">
+                        <div class="message-label">You</div>
+                        Stuck near Tokyo Station for an hour. Raining. Not sure what to do.
+                    </div>
+                    <div class="message message-gappy">
+                        <div class="message-label">Gappy</div>
+                        Got you! All indoors:<br><br>
+                        <strong>1. KITTE Mall</strong> – Connected underground, rooftop garden view, nice stationery shops<br><br>
+                        <strong>2. Tokyo Station Gallery</strong> – Art museum inside the station, quiet & beautiful<br><br>
+                        <strong>3. Café 1894</strong> – Old bank vault turned café, unique atmosphere, perfect for rain<br><br>
+                        Want directions to any of these?
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Chat Is Easier -->
+    <section id="benefits">
+        <div class="container">
+            <h2>Why chat is easier</h2>
+            <div class="benefits">
+                <ul>
+                    <li><strong>No endless scrolling</strong> – We filter everything for you based on your exact situation</li>
+                    <li><strong>No app install</strong> – Just use WhatsApp or LINE, already on your phone</li>
+                    <li><strong>Works when you're tired</strong> – Can't face TripAdvisor? Just text us. We do the thinking.</li>
+                    <li><strong>Real-time updates</strong> – Plans change? Message us again. We adapt instantly.</li>
+                    <li><strong>Local insider knowledge</strong> – Not just top-10 lists. Real spots locals actually go to.</li>
+                </ul>
+                <p>
+                    When you're already in Tokyo, time is precious. You don't want to spend 20 minutes researching what to do in the next 30 minutes. That's where we come in. Think of us as your friend who lives here—except we're always available and we never get tired of your questions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- When To Use This -->
+    <section id="use-cases">
+        <div class="container">
+            <h2>When to use this</h2>
+            <p class="text-center mb-16" style="color: var(--text-light); max-width: 600px; margin: 0 auto 32px;">Perfect for these everyday travel moments:</p>
+            <div class="use-cases">
+                <div class="use-case">
+                    <span class="use-case-icon">⏰</span>
+                    <strong>Waiting for hotel check-in</strong> – You've arrived early with 2 hours to kill
+                </div>
+                <div class="use-case">
+                    <span class="use-case-icon">🌧️</span>
+                    <strong>Sudden rain</strong> – Plans cancelled, need indoor backup ideas now
+                </div>
+                <div class="use-case">
+                    <span class="use-case-icon">⏱️</span>
+                    <strong>Friend is running late</strong> – 40 minutes alone near Harajuku, what should you do?
+                </div>
+                <div class="use-case">
+                    <span class="use-case-icon">🍱</span>
+                    <strong>Between meals</strong> – Fed but not ready for dinner, want a light activity
+                </div>
+                <div class="use-case">
+                    <span class="use-case-icon">🚶</span>
+                    <strong>After checkout</strong> – Late flight, luggage stored, have half a day left
+                </div>
+                <div class="use-case">
+                    <span class="use-case-icon">😴</span>
+                    <strong>Jet lag walk</strong> – Awake at 6am, need quiet things open early
+                </div>
+            </div>
+            <p class="text-center mt-16" style="color: var(--text); font-weight: 600; margin-top: 24px;">
+                Basically anytime you think "I have time, but what should I do?"
+            </p>
+        </div>
+    </section>
+
+    <!-- Safety & Privacy -->
+    <section id="privacy">
+        <div class="container">
+            <h2>Safety & Privacy</h2>
+            <div class="privacy-content">
+                <h3>What we need from you</h3>
+                <p>Just your rough location (nearest station is fine) and your available time. We don't need your full name, email, or payment info to give suggestions.</p>
+
+                <h3>What we do with your data</h3>
+                <p>
+                    • We use your messages only to give you personalized suggestions<br>
+                    • No spam, no selling your data<br>
+                    • Messages aren't shared with third parties
+                </p>
+
+                <h3>You're in control</h3>
+                <p>Stop chatting anytime. Block or delete the conversation whenever you want. No pressure, no commitment.</p>
+
+                <div class="trust-signal">
+                    We're here to make your Tokyo time better, not to sell you things.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+            <h2>FAQ</h2>
+            <div class="faq">
+                <div class="faq-item">
+                    <div class="faq-question">Is this free?</div>
+                    <div class="faq-answer">
+                        Yes. Chatting with us and getting suggestions is completely free. If we suggest a café or museum, you'll pay them directly (not through us).
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Is it a human or AI?</div>
+                    <div class="faq-answer">
+                        Both! AI helps us respond quickly, but humans curate the recommendations and monitor the quality. You're getting the best of both.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What hours is this available?</div>
+                    <div class="faq-answer">
+                        7am – 11pm Tokyo time, every day. Outside those hours, message us anyway—we'll reply when we're back online.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Can I ask in simple English?</div>
+                    <div class="faq-answer">
+                        Absolutely. Short sentences are perfect. "Near Asakusa. 1 hour. Indoor ideas?" works great.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Do I have to book or pay through the chat?</div>
+                    <div class="faq-answer">
+                        Nope. We just tell you what's nearby and how to get there. You visit the place directly. No middleman, no booking fees.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What if I don't like the suggestions?</div>
+                    <div class="faq-answer">
+                        Just say so! Tell us what didn't work and we'll suggest something else. Example: "Too touristy, something quieter?" – We'll adjust.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>You're in Tokyo. You have free time.<br>You want to make the most of it—without the hassle.</h2>
+            <p>
+                That's exactly what we're here for. One message, and you'll have a plan in 60 seconds.
+            </p>
+
+            <div class="cta-group" style="margin: 0 auto;">
+                <a href="https://wa.me/YOUR_WHATSAPP_NUMBER" class="btn btn-whatsapp" target="_blank">
+                    💬 Start Chatting on WhatsApp
+                </a>
+                <a href="https://line.me/R/ti/p/YOUR_LINE_ID" class="btn btn-line" target="_blank">
+                    💬 Start Chatting on LINE
+                </a>
+            </div>
+
+            <p class="microcopy" style="margin-top: 16px;">
+                Ideal for 15–120 minutes of free time in Tokyo<br>
+                No signup • No app • No commitment
+            </p>
+        </div>
+    </section>
+
+    <!-- Sticky Bottom Bar -->
+    <div class="sticky-bar" id="stickyBar">
+        <div class="sticky-bar-content">
+            <a href="https://wa.me/YOUR_WHATSAPP_NUMBER" class="btn btn-whatsapp" target="_blank">
+                💬 WhatsApp
+            </a>
+            <a href="https://line.me/R/ti/p/YOUR_LINE_ID" class="btn btn-line" target="_blank">
+                💬 LINE
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Sticky bar visibility on scroll
+        const stickyBar = document.getElementById('stickyBar');
+        const hero = document.getElementById('hero');
+
+        window.addEventListener('scroll', () => {
+            const heroBottom = hero.offsetTop + hero.offsetHeight;
+            if (window.scrollY > heroBottom) {
+                stickyBar.classList.add('visible');
+            } else {
+                stickyBar.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
